@@ -1,0 +1,35 @@
+name: Build Windows app
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore src/PcOptimizer/PcOptimizer.csproj -r win-x64 -p:Platform=x64
+
+      - name: Publish (x64, self-contained)
+        run: >
+          dotnet publish src/PcOptimizer/PcOptimizer.csproj
+          -c Release -r win-x64 --self-contained true -p:Platform=x64 -o publish
+
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path publish/* -DestinationPath PcOptimizer-win-x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PcOptimizer-win-x64
+          path: PcOptimizer-win-x64.zip

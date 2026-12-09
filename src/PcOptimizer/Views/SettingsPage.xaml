@@ -1,0 +1,38 @@
+<Page
+    x:Class="PcOptimizer.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Spacing="12" MaxWidth="680" HorizontalAlignment="Left">
+            <TextBlock Text="Configurações" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <TextBlock Text="Provedor de IA" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <ComboBox x:Name="ProviderBox" Width="360">
+                <ComboBoxItem Content="Ollama local (sem chave)" />
+                <ComboBoxItem Content="API compatível com OpenAI (exige chave)" />
+            </ComboBox>
+
+            <TextBox x:Name="OllamaUrlBox" Header="URL do Ollama" />
+            <TextBox x:Name="OllamaModelBox" Header="Modelo do Ollama" />
+            <TextBlock TextWrapping="Wrap" Opacity="0.7"
+                       Text="Modelos sugeridos (qwen2.5-coder): até 8 GB de RAM → 1.5b · de 8 a 16 GB → 3b · acima de 16 GB → 7b. Instale o Ollama em ollama.com e baixe com: ollama pull NOME_DO_MODELO" />
+
+            <TextBox x:Name="OpenAiUrlBox" Header="URL base da API" />
+            <TextBox x:Name="OpenAiModelBox" Header="Modelo da API" />
+            <PasswordBox x:Name="ApiKeyBox" Header="API key (guardada criptografada para seu usuário do Windows)" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Salvar" Click="Save_Click" />
+                <Button Content="Remover API key" Click="RemoveKey_Click" />
+            </StackPanel>
+
+            <TextBox x:Name="IntervalBox" Header="Intervalo do monitoramento em segundos (1 a 60)" Width="360" />
+
+            <TextBlock x:Name="StatusInfo" TextWrapping="Wrap" />
+
+            <TextBlock Text="Histórico de alterações" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock x:Name="JournalText" TextWrapping="Wrap" FontFamily="Consolas" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

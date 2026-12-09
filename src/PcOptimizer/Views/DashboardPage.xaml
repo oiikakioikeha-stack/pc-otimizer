@@ -1,0 +1,34 @@
+<Page
+    x:Class="PcOptimizer.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+
+    <ScrollViewer>
+        <StackPanel Spacing="16">
+            <TextBlock Text="Painel" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <StackPanel Orientation="Horizontal" Spacing="32">
+                <StackPanel Spacing="4" Width="280">
+                    <TextBlock Text="CPU agora" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <ProgressBar x:Name="CpuBar" Maximum="100" />
+                    <TextBlock x:Name="CpuText" Text="--" />
+                </StackPanel>
+                <StackPanel Spacing="4" Width="280">
+                    <TextBlock Text="Memória RAM agora" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <ProgressBar x:Name="RamBar" Maximum="100" />
+                    <TextBlock x:Name="RamText" Text="--" />
+                </StackPanel>
+            </StackPanel>
+
+            <Button x:Name="AnalyzeButton" Content="Analisar computador" Click="AnalyzeButton_Click" />
+            <TextBlock x:Name="HardwareText" TextWrapping="Wrap" FontFamily="Consolas" />
+
+            <TextBlock Text="Recomendações" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBlock Text="Nada é alterado automaticamente. As recomendações são apenas informativas."
+                       Opacity="0.7" TextWrapping="Wrap" />
+            <StackPanel x:Name="RecommendationsPanel" Spacing="10" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

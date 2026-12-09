@@ -1,0 +1,33 @@
+<Page
+    x:Class="PcOptimizer.Views.StartupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:startup="using:PcOptimizer.Core.Startup">
+
+    <StackPanel Spacing="12">
+        <TextBlock Text="Inicialização do Windows" Style="{StaticResource TitleTextBlockStyle}" />
+        <TextBlock x:Name="AdminInfo" TextWrapping="Wrap" Opacity="0.7" />
+
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Atualizar" Click="Refresh_Click" />
+            <Button Content="Ativar" Click="Enable_Click" />
+            <Button Content="Desativar" Click="Disable_Click" />
+            <Button Content="Criar ponto de restauração" Click="RestorePoint_Click" />
+        </StackPanel>
+
+        <TextBlock x:Name="StatusInfo" TextWrapping="Wrap" />
+
+        <ListView x:Name="StartupList" SelectionMode="Single" Height="420">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="startup:StartupEntry">
+                    <StackPanel Padding="4" Spacing="2">
+                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind Command}" TextWrapping="Wrap" Opacity="0.7" />
+                        <TextBlock Text="{x:Bind Source}" />
+                        <TextBlock Text="{x:Bind StatusText}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackPanel>
+</Page>
